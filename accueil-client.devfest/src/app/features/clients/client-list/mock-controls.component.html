@@ -1,0 +1,19 @@
+<details class="mock-controls">
+  <summary>Commandes de test — mode simulé</summary>
+  <div class="controls">
+    <label>Opération
+      <select [formControl]="operation">
+        @for (item of operations; track item.value) { <option [value]="item.value">{{ item.label }}</option> }
+      </select>
+    </label>
+    <label>Scénario
+      <select [formControl]="scenario">
+        @for (item of scenarios(); track item) { <option [value]="item">{{ labels[item] }}</option> }
+      </select>
+    </label>
+    <button type="button" (click)="arm()">Armer le scénario</button>
+    <button type="button" (click)="reset()">Réinitialiser les données</button>
+  </div>
+  @if (message()) { <p role="status">{{ message() }}</p> }
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+</details>

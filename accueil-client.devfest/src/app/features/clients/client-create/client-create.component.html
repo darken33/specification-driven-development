@@ -1,0 +1,50 @@
+<section class="create-page">
+  <a routerLink="/">← Retour à la liste</a>
+  <h1>Nouveau client</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <fieldset>
+      <legend>Identité</legend>
+      <label for="nom">Nom</label>
+      <input id="nom" formControlName="nom" aria-describedby="nom-error" [attr.aria-invalid]="form.controls.nom.invalid && form.controls.nom.touched">
+      @if (form.controls.nom.invalid && form.controls.nom.touched) { <p id="nom-error">2 à 50 lettres ASCII ou signes autorisés.</p> }
+      <label for="prenom">Prénom</label>
+      <input id="prenom" formControlName="prenom" aria-describedby="prenom-error" [attr.aria-invalid]="form.controls.prenom.invalid && form.controls.prenom.touched">
+      @if (form.controls.prenom.invalid && form.controls.prenom.touched) { <p id="prenom-error">2 à 50 lettres ASCII ou signes autorisés.</p> }
+    </fieldset>
+    <fieldset>
+      <legend>Adresse</legend>
+      <label for="ligne1">Adresse ligne 1</label>
+      <input id="ligne1" formControlName="ligne1" aria-describedby="ligne1-error" [attr.aria-invalid]="form.controls.ligne1.invalid && form.controls.ligne1.touched">
+      @if (form.controls.ligne1.invalid && form.controls.ligne1.touched) { <p id="ligne1-error">2 à 50 caractères autorisés, sans accents.</p> }
+      <label for="ligne2">Adresse ligne 2 (facultatif)</label>
+      <input id="ligne2" formControlName="ligne2" aria-describedby="ligne2-error" [attr.aria-invalid]="form.controls.ligne2.invalid && form.controls.ligne2.touched">
+      @if (form.controls.ligne2.invalid && form.controls.ligne2.touched) { <p id="ligne2-error">2 à 50 caractères autorisés, sans accents.</p> }
+      <label for="codePostal">Code postal</label>
+      <input id="codePostal" formControlName="codePostal" aria-describedby="postal-error" [attr.aria-invalid]="form.controls.codePostal.invalid && form.controls.codePostal.touched">
+      @if (form.controls.codePostal.invalid && form.controls.codePostal.touched) { <p id="postal-error">5 chiffres ou lettres majuscules.</p> }
+      <label for="ville">Ville</label>
+      <input id="ville" formControlName="ville" aria-describedby="ville-error" [attr.aria-invalid]="form.controls.ville.invalid && form.controls.ville.touched">
+      @if (form.controls.ville.invalid && form.controls.ville.touched) { <p id="ville-error">2 à 50 lettres ASCII ou signes autorisés.</p> }
+    </fieldset>
+    <fieldset>
+      <legend>Situation familiale</legend>
+      <label for="situation">Situation</label>
+      <select id="situation" formControlName="situationFamiliale" aria-describedby="situation-error" [attr.aria-invalid]="form.controls.situationFamiliale.invalid && form.controls.situationFamiliale.touched">
+        <option value="">Choisir une situation</option>
+        @for (situation of situations; track situation) { <option [value]="situation">{{ situation }}</option> }
+      </select>
+      @if (form.controls.situationFamiliale.invalid && form.controls.situationFamiliale.touched) { <p id="situation-error">Choisissez une situation.</p> }
+      <label for="enfants">Nombre d'enfants</label>
+      <input id="enfants" type="number" min="0" max="20" step="1" formControlName="nombreEnfants" aria-describedby="enfants-error" [attr.aria-invalid]="form.controls.nombreEnfants.invalid && form.controls.nombreEnfants.touched">
+      @if (form.controls.nombreEnfants.invalid && form.controls.nombreEnfants.touched) { <p id="enfants-error">Entrez un entier entre 0 et 20.</p> }
+    </fieldset>
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+      @if (uncertain()) { <p><a routerLink="/">Retourner consulter la liste avant de réessayer</a></p> }
+    }
+    <div class="actions">
+      <a routerLink="/">Annuler</a>
+      <button type="submit" [disabled]="form.invalid || loading()">{{ loading() ? 'Enregistrement…' : 'Enregistrer' }}</button>
+    </div>
+  </form>
+</section>

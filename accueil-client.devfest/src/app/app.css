@@ -1,0 +1,17 @@
+.site-header {
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  box-shadow: 0 2px 6px #0002;
+}
+
+.site-header a {
+  color: #20232a;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-container {
+  width: min(100% - 2rem, 1200px);
+  margin: 2rem auto;
+}

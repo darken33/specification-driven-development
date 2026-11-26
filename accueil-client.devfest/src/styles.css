@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f7f7fb;
+  color: #20232a;
+  font-family: Arial, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid #005bbc;
+  outline-offset: 3px;
+}

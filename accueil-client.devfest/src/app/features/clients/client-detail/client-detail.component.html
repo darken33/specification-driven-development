@@ -1,0 +1,47 @@
+<section class="detail-page">
+  <a routerLink="/">← Retour à la liste</a>
+  @if (loading()) {
+    <p role="status">Chargement de la fiche…</p>
+  } @else if (error()) {
+    <p role="alert">{{ error() }}</p>
+  } @else if (client(); as fiche) {
+    <article class="detail-card">
+      <div class="banner">
+        <button type="button" class="delete-button" data-action="delete" (click)="edit.set('delete')">Supprimer le client</button>
+        <span class="avatar" aria-hidden="true">{{ initials(fiche) }}</span>
+      </div>
+      <div class="content">
+        <div class="row">
+          <h1>{{ fiche.nom }} {{ fiche.prenom }}</h1>
+          <div>
+            <button type="button" disabled aria-describedby="name-unavailable">Modifier le nom</button>
+            <p id="name-unavailable">La modification de l'identité n'est pas disponible.</p>
+          </div>
+        </div>
+        <section>
+          <div class="row">
+            <h2>Adresse</h2>
+            <button type="button" class="edit-button" (click)="edit.set('address')">Modifier l'adresse</button>
+          </div>
+          <p>{{ fiche.ligne1 }}</p>
+          @if (fiche.ligne2) { <p>{{ fiche.ligne2 }}</p> }
+          <p>{{ fiche.codePostal }} {{ fiche.ville }}</p>
+        </section>
+        <section>
+          <div class="row">
+            <h2>Situation familiale</h2>
+            <button type="button" class="edit-button" (click)="edit.set('situation')">Modifier la situation</button>
+          </div>
+          <p>{{ fiche.situationFamiliale }} — {{ fiche.nombreEnfants }} enfant(s)</p>
+        </section>
+      </div>
+    </article>
+    @if (edit() === 'address') {
+      <app-client-address-dialog [client]="fiche" (saved)="client.set($event)" (closed)="edit.set(null)" (verify)="load()" />
+    } @else if (edit() === 'situation') {
+      <app-client-situation-dialog [client]="fiche" (saved)="client.set($event)" (closed)="edit.set(null)" (verify)="load()" />
+    } @else if (edit() === 'delete') {
+      <app-client-delete-dialog [client]="fiche" (deleted)="deleted()" (closed)="edit.set(null)" (verify)="load()" />
+    }
+  }
+</section>

@@ -1,0 +1,19 @@
+<dialog #dialog tabindex="-1" aria-labelledby="situation-title" (cancel)="onCancel($event)" (keydown)="trapFocus($event)">
+  <h2 id="situation-title">Modifier la situation familiale</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label for="edit-situation">Situation</label>
+    <select id="edit-situation" autofocus formControlName="situationFamiliale">
+      @for (situation of situations; track situation) { <option [value]="situation">{{ situation }}</option> }
+    </select>
+    <label for="edit-enfants">Nombre d'enfants</label>
+    <input id="edit-enfants" type="number" min="0" max="20" step="1" formControlName="nombreEnfants"
+      aria-describedby="edit-enfants-error" [attr.aria-invalid]="form.controls.nombreEnfants.invalid && form.controls.nombreEnfants.touched">
+    @if (form.controls.nombreEnfants.invalid && form.controls.nombreEnfants.touched) { <p id="edit-enfants-error">Entrez un entier entre 0 et 20.</p> }
+    @if (error()) { <p role="alert">{{ error() }}</p> }
+    @if (uncertain()) { <button type="button" class="link" (click)="consult()">Fermer et consulter la fiche avant de réessayer</button> }
+    <div class="actions">
+      <button type="button" class="secondary" [disabled]="saving()" (click)="cancel()">Annuler</button>
+      <button type="submit" [disabled]="form.invalid || saving()">{{ saving() ? 'Enregistrement…' : 'Enregistrer' }}</button>
+    </div>
+  </form>
+</dialog>

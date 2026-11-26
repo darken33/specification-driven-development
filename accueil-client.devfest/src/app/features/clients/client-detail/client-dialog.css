@@ -1,0 +1,12 @@
+dialog { width: min(94vw, 520px); max-height: 90vh; overflow: auto; border: 0; border-radius: .75rem; padding: 1.5rem; box-shadow: 0 8px 30px #0004; }
+dialog::backdrop { background: #0008; }
+h2 { margin: 0 0 1rem; font-size: 1.3rem; }
+label { display: block; margin: .8rem 0 .3rem; }
+input, select { width: 100%; padding: .65rem; border: 1px solid #777; border-radius: .3rem; font: inherit; }
+[aria-invalid="true"] { border-color: #b00020; }
+form p { color: #a00020; }
+.actions { display: flex; justify-content: flex-end; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+button { padding: .7rem 1rem; border: 0; border-radius: 2rem; background: #005bbc; color: white; font: inherit; cursor: pointer; }
+button:disabled { background: #777; cursor: not-allowed; }
+.secondary { color: #005bbc; background: white; border: 1px solid #005bbc; }
+.link { color: #005bbc; background: none; padding: 0; text-decoration: underline; border-radius: 0; text-align: left; }

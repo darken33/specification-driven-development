@@ -1,0 +1,23 @@
+<dialog #dialog tabindex="-1" aria-labelledby="address-title" (cancel)="onCancel($event)" (keydown)="trapFocus($event)">
+  <h2 id="address-title">Modifier l'adresse</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label for="edit-ligne1">Adresse ligne 1</label>
+    <input id="edit-ligne1" autofocus formControlName="ligne1" aria-describedby="edit-ligne1-error" [attr.aria-invalid]="form.controls.ligne1.invalid && form.controls.ligne1.touched">
+    @if (form.controls.ligne1.invalid && form.controls.ligne1.touched) { <p id="edit-ligne1-error">2 à 50 caractères autorisés, sans accents.</p> }
+    <label for="edit-ligne2">Adresse ligne 2 (facultatif)</label>
+    <input id="edit-ligne2" formControlName="ligne2" aria-describedby="edit-ligne2-error" [attr.aria-invalid]="form.controls.ligne2.invalid && form.controls.ligne2.touched">
+    @if (form.controls.ligne2.invalid && form.controls.ligne2.touched) { <p id="edit-ligne2-error">2 à 50 caractères autorisés, sans accents.</p> }
+    <label for="edit-postal">Code postal</label>
+    <input id="edit-postal" formControlName="codePostal" aria-describedby="edit-postal-error" [attr.aria-invalid]="form.controls.codePostal.invalid && form.controls.codePostal.touched">
+    @if (form.controls.codePostal.invalid && form.controls.codePostal.touched) { <p id="edit-postal-error">5 chiffres ou lettres majuscules.</p> }
+    <label for="edit-ville">Ville</label>
+    <input id="edit-ville" formControlName="ville" aria-describedby="edit-ville-error" [attr.aria-invalid]="form.controls.ville.invalid && form.controls.ville.touched">
+    @if (form.controls.ville.invalid && form.controls.ville.touched) { <p id="edit-ville-error">2 à 50 lettres ASCII ou signes autorisés.</p> }
+    @if (error()) { <p role="alert">{{ error() }}</p> }
+    @if (uncertain()) { <button type="button" class="link" (click)="consult()">Fermer et consulter la fiche avant de réessayer</button> }
+    <div class="actions">
+      <button type="button" class="secondary" [disabled]="saving()" (click)="cancel()">Annuler</button>
+      <button type="submit" [disabled]="form.invalid || saving()">{{ saving() ? 'Enregistrement…' : 'Enregistrer' }}</button>
+    </div>
+  </form>
+</dialog>

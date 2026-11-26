@@ -1,0 +1,12 @@
+.create-page { max-width: 700px; margin: auto; }
+a { color: #005bbc; }
+form { background: white; border-radius: .75rem; padding: 1.5rem; box-shadow: 0 2px 4px #0002; }
+fieldset { border: 0; border-bottom: 1px solid #ddd; padding: 0 0 1.5rem; margin: 0 0 1.5rem; }
+legend { font-size: 1.1rem; font-weight: bold; margin-bottom: 1rem; }
+label { display: block; margin: .8rem 0 .3rem; }
+input, select { width: 100%; padding: .65rem; border: 1px solid #777; border-radius: .3rem; font: inherit; }
+[aria-invalid="true"] { border-color: #b00020; }
+fieldset p, [role="alert"] { color: #a00020; }
+.actions { display: flex; justify-content: flex-end; gap: 1rem; align-items: center; flex-wrap: wrap; }
+button { padding: .75rem 1rem; border: 0; border-radius: 2rem; background: #005bbc; color: white; font: inherit; cursor: pointer; }
+button:disabled { background: #777; cursor: not-allowed; }

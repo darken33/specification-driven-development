@@ -1,0 +1,13 @@
+.detail-page { max-width: 600px; margin: auto; }
+a { color: #005bbc; }
+.detail-card { margin-top: 2rem; background: #fff; border-radius: .75rem; overflow: hidden; box-shadow: 0 2px 4px #0002; }
+.banner { height: 7rem; background: #1766bf; display: flex; justify-content: center; align-items: end; position: relative; }
+.delete-button { position: absolute; top: .75rem; right: .75rem; padding: .5rem; border: 0; border-radius: .4rem; color: #9c001c; background: white; font: inherit; cursor: pointer; }
+.avatar { display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: white; transform: translateY(50%); font-size: 1.4rem; font-weight: bold; box-shadow: 0 2px 7px #0003; }
+.content { padding: 3rem 1.5rem 1.5rem; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+h1 { font-size: 1.4rem; }
+h2 { font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
+section section { padding-top: 1rem; }
+section section + section { border-top: 1px solid #ccc; margin-top: 1rem; }
+.edit-button { padding: .6rem 1rem; border: 1px solid #005bbc; border-radius: 2rem; background: white; color: #005bbc; font: inherit; cursor: pointer; }

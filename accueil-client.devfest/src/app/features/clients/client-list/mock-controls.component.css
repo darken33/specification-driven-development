@@ -1,0 +1,7 @@
+.mock-controls { background: white; border: 1px solid #c8c8d0; border-radius: .5rem; padding: 1rem; margin-bottom: 1.5rem; }
+summary { cursor: pointer; font-weight: bold; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-top: 1rem; }
+label { display: grid; gap: .3rem; }
+select, button { font: inherit; padding: .5rem; }
+button { cursor: pointer; }
+[role="alert"] { color: #a00020; }

@@ -1,0 +1,39 @@
+<div class="heading">
+  <h1>Liste des clients</h1>
+  <a class="primary" routerLink="/nouveau">+ Nouveau client</a>
+</div>
+@if (deletedNotice) { <p role="status">Client supprimé.</p> }
+@if (isMock) {
+  <app-mock-controls (refresh)="load()" />
+}
+@if (loading()) {
+  <p role="status">Chargement des clients…</p>
+} @else if (error()) {
+  <div role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" (click)="load()">Réessayer</button>
+  </div>
+} @else if (clients().length === 0) {
+  <p>Aucun client enregistré.</p>
+} @else {
+  <div class="cards">
+    @for (client of clients(); track $index) {
+      <article class="card">
+        <div class="identity">
+          <span class="avatar" aria-hidden="true">{{ initials(client) }}</span>
+          <div>
+            <h2>{{ client.nom }}</h2>
+            <p>{{ client.prenom }}</p>
+            <p>{{ client.codePostal }} — {{ client.ville }}</p>
+          </div>
+        </div>
+        @if (isUsableId(client.id)) {
+          <a class="detail" [routerLink]="['/clients', client.id]">Voir le détail →</a>
+        } @else {
+          <button type="button" disabled [attr.aria-describedby]="'invalid-id-' + $index">Voir le détail →</button>
+          <p [id]="'invalid-id-' + $index">Accès impossible : identifiant client inexploitable.</p>
+        }
+      </article>
+    }
+  </div>
+}

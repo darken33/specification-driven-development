@@ -1,0 +1,12 @@
+<dialog #dialog tabindex="-1" aria-labelledby="delete-title" (cancel)="onCancel($event)" (keydown)="trapFocus($event)">
+  <h2 id="delete-title">Supprimer ce client ?</h2>
+  <p>La suppression de {{ client().nom }} {{ client().prenom }} est irréversible.</p>
+  @if (error()) { <p role="alert">{{ error() }}</p> }
+  @if (uncertain()) { <button type="button" class="link" (click)="consult()">Fermer et consulter la fiche avant de réessayer</button> }
+  <form (submit)="onSubmit($event)">
+    <div class="actions">
+      <button type="button" class="secondary" autofocus [disabled]="saving()" (click)="cancel()">Annuler</button>
+      <button type="submit" [disabled]="saving()">{{ saving() ? 'Suppression…' : 'Confirmer la suppression' }}</button>
+    </div>
+  </form>
+</dialog>
